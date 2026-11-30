@@ -6,6 +6,13 @@
         </p>
     </header>
 
+    @if (app()->environment('local') && filled(config('pkl.mail.override_to')))
+        <p class="rounded-md bg-[var(--surface-muted)] px-3 py-2 text-[0.8125rem] text-[var(--text-muted)]">
+            Mode lokal: kode dikirim ke
+            <span class="font-mono">{{ config('pkl.mail.override_to') }}</span>.
+        </p>
+    @endif
+
     @if (session('status'))
         <p class="rounded-md bg-[var(--success-soft)] px-3 py-2 text-[0.8125rem] text-[var(--success)]" role="status">
             {{ session('status') }}

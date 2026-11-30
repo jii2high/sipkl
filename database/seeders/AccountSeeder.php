@@ -60,6 +60,24 @@ class AccountSeeder extends Seeder
                     ['role' => 'walas', 'jurusan_id' => null, 'kelas_id' => $kelasRpl10->id],
                 ],
             ],
+            // Akun uji semua peran untuk memeriksa pemilih peran dan seluruh
+            // permukaan per peran tanpa login berulang.
+            [
+                'user' => [
+                    'nis_nip' => '199001011990011007',
+                    'name' => 'Akun Semua Peran',
+                    'user_type' => 'guru',
+                    'email' => 'semua.peran@'.config('pkl.school.email_domain'),
+                ],
+                'roles' => [
+                    ['role' => 'siswa', 'jurusan_id' => null, 'kelas_id' => null],
+                    ['role' => 'walas', 'jurusan_id' => null, 'kelas_id' => $kelasRpl10->id],
+                    ['role' => 'guru_pembimbing', 'jurusan_id' => null, 'kelas_id' => null],
+                    ['role' => 'kaprog', 'jurusan_id' => $rpl->id, 'kelas_id' => null],
+                    ['role' => 'hubin', 'jurusan_id' => null, 'kelas_id' => null],
+                    ['role' => 'kepsek', 'jurusan_id' => null, 'kelas_id' => null],
+                ],
+            ],
         ];
 
         foreach ($accounts as $account) {
